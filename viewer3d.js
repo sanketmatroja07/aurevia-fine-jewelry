@@ -1,5 +1,6 @@
 /* Aurevia 3D: procedural jewelry models (three.js), a 360° viewer and a live virtual try-on (MediaPipe hand tracking).
    Loaded as an ES module; exposes window.AV3D. Needs internet for three.js and MediaPipe (jsDelivr CDN). */
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -130,6 +131,11 @@ function assemble(root,spec,mats,data){
   root.add(group);root.userData.R=8.4;
   const factor=Math.cbrt((spec.ct||1)/(spec.baseCt||1));
   for(const [index,kind,pos,rotation] of data.instances){
+    if(kind==='claw' && !meshes[index].userData.smooth){
+      const original=meshes[index];original.deleteAttribute('normal');
+      const smooth=mergeVertices(original,.0005);
+      smooth.computeVertexNormals();smooth.userData.smooth=true;meshes[index]=smooth;
+    }
     if(kind==='stone' && meshes[index].index){
       meshes[index]=meshes[index].toNonIndexed();meshes[index].computeVertexNormals();
       const g=meshes[index];g.computeBoundingBox();
@@ -142,10 +148,9 @@ function assemble(root,spec,mats,data){
     obj.position.fromArray(pos);
     obj.rotation.set(...rotation.map(x=>x*Math.PI/180));
     if(kind==='shank')obj.scale.z=(spec.width||1.8)/1.8;
-    if(spec.type==='ring' && pos[0]===0 && pos[1]===0 && pos[2]>10 && kind==='stone')obj.scale.setScalar(factor);
-    if(spec.sku==="p1" && Math.abs(pos[1])>3 && pos[2]>9){
-      obj.position.z+=.65;
-      if(kind==="stone"){obj.rotateZ(Math.sign(pos[1])*Math.PI/2);obj.scale.set(1.12,1.36,1);obj.position.y*=.94;}
+    if(spec.type==='ring' && pos[0]===0 && pos[1]===0 && pos[2]>10 && (kind==='stone'||kind==='claw')){
+      obj.scale.setScalar(factor);
+      obj.position.z=9.55+(pos[2]-9.55)*factor;
     }
     group.add(obj);
   }

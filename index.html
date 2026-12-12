@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurevia | Lab-Grown Diamond Rings & Fine Jewelry</title>
+<meta name="description" content="Explore Aurevia fine jewelry in 360°, try rings on your hand and save your favorite designs."><link rel="icon" href="icon.svg"><meta property="og:title" content="Aurevia Fine Jewelry"><meta property="og:description" content="Explore the collection in 3D and try on a ring."><meta property="og:image" content="https://sanketmatroja07.github.io/aurevia-fine-jewelry/images/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="announce"><span>Collection preview · Online orders are closed</span><a href="#p/p1">Try on a ring</a></div>
+
+<header class="header" id="header">
+  <button class="icon-btn burger" aria-label="Open menu" data-open="menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <a href="#top" class="logo" aria-label="Aurevia home">
+    <svg viewBox="0 0 220 50" role="img"><text x="112" y="29" text-anchor="middle" class="lw">AUREVIA</text>
+      <line x1="38" y1="42" x2="70" y2="42" class="ll"/><line x1="150" y1="42" x2="182" y2="42" class="ll"/>
+      <text x="111.5" y="44.5" text-anchor="middle" class="ls">FINE JEWELRY</text></svg>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#shop" data-cat="engagement">Engagement rings</a>
+    <a href="#shop" data-cat="band">Wedding bands</a>
+    <a href="#shop" data-cat="earrings">Earrings</a>
+    <a href="#shop" data-cat="necklace">Necklaces</a>
+    <a href="#shop" data-cat="bracelet">Bracelets</a>
+    <a href="#story">About</a>
+  </nav>
+  <div class="tools">
+    <a href="#p/p1" class="book-link">Virtual try-on</a>
+    <button class="icon-btn" aria-label="Search" data-open="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="icon-btn" aria-label="Wishlist" data-open="wish"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="badge" id="wishCount">0</span></button>
+    <button class="icon-btn" aria-label="Bag" data-open="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">Lab-grown diamond jewelry</p>
+    <h1>Brilliance grown in light.</h1>
+<p class="lede">Explore lab-grown diamond designs from every angle. Try a ring on your hand or create your own combination.</p>
+    <div class="btns"><a href="#shop" class="btn dark" data-cat="engagement">Shop engagement rings</a><a href="#design" class="btn line">Design your ring</a></div>
+    <button class="mini-card" data-product="p1">
+      <img src="images/p1.webp" alt="">
+      <span><b>Emerald Cut Engagement Ring with Tapered Baguettes</b><small>White Gold</small></span>
+      <em class="mc-price"></em>
+    </button>
+  </div>
+  <div class="hero-img"><img src="images/hero.webp" alt="Hand wearing a round lab-grown diamond solitaire ring"></div>
+</section>
+
+<section class="holiday" id="holiday">
+  <div class="hol-copy">
+<p class="kicker light">The evening collection</p>
+    <h2>Gifts that outshine the season.</h2>
+<p class="lede light">Discover sculptural gold bands, delicate pendants and lines of light around the wrist.</p>
+    <div class="btns"><a href="#shop" class="btn pale" data-cat="all">Explore all pieces</a><a href="#shop" class="btn line light" data-cat="engagement">Engagement rings</a></div>
+  </div>
+  <div class="hol-img"><img src="images/holiday.webp" alt="Oval diamond ring on midnight satin" loading="lazy"></div>
+</section>
+
+<section class="wrap cats" aria-label="Shop by category">
+  <a href="#shop" data-cat="engagement"><img src="images/cat_eng.webp" alt="" loading="lazy"><span>Engagement rings</span></a>
+  <a href="#shop" data-cat="band"><img src="images/cat_band.webp" alt="" loading="lazy"><span>Wedding bands</span></a>
+  <a href="#shop" data-cat="earrings"><img src="images/cat_ear.webp" alt="" loading="lazy"><span>Earrings</span></a>
+  <a href="#shop" data-cat="necklace"><img src="images/cat_neck.webp" alt="" loading="lazy"><span>Necklaces</span></a>
+  <a href="#shop" data-cat="bracelet"><img src="images/cat_brace.webp" alt="" loading="lazy"><span>Bracelets</span></a>
+  <a href="#design" class="cat-design"><i><svg viewBox="0 0 48 48"><path d="M10 6h28l8 12-22 26L2 18z M2 18h44 M17 6l-5 12 12 26 12-26-5-12 M12 18l12-12 12 12"/></svg></i><span>Design your ring</span></a>
+</section>
+
+<section class="wrap shop" id="shop">
+  <div class="sec-head">
+    <div><p class="kicker" id="shopKicker">Most loved</p><h2 id="shopTitle">Our most loved pieces</h2></div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All</button><button data-f="engagement">Engagement</button><button data-f="band">Bands</button><button data-f="earrings">Earrings</button><button data-f="necklace">Necklaces</button><button data-f="bracelet">Bracelets</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="wrap shapes" id="shapes">
+  <div class="sec-head"><h2>Shop by shape</h2><a href="#shop" class="ul" data-cat="engagement">All engagement rings</a></div>
+  <div class="shape-row" id="shapeRow"></div>
+</section>
+
+<section class="wrap design" id="design">
+  <div class="sec-head"><div><p class="kicker">Design your ring</p><h2>Three steps to yours</h2></div><button class="btn dark" data-open="builder">Start designing</button></div>
+  <div class="steps">
+    <article><img src="images/step1.webp" alt="" loading="lazy"><div><h3>Choose a setting</h3><p>Solitaire, hidden halo, three stone or pavé.</p></div></article>
+    <article><img src="images/step2.webp" alt="" loading="lazy"><div><h3>Choose a diamond</h3><p>Compare stone shapes and carat weights.</p></div></article>
+    <article><img src="images/step3.webp" alt="" loading="lazy"><div><h3>Save your design</h3><p>Keep the combination in your bag and download the details.</p></div></article>
+  </div>
+</section>
+
+
+<section class="visit" id="story">
+  <img src="images/atelier.webp" alt="Jeweler setting a diamond ring at the bench" loading="lazy">
+  <div class="visit-card">
+<h2>Made to mean more.</h2>
+<p>Start with a silhouette. Compare metals, turn the setting in 3D and save the details that feel like you.</p>
+    <div class="btns"><button class="btn dark" data-open="builder">Design your ring</button><button class="btn line" data-open="story">Our story</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="footer wrap">
+  <div class="news">
+<h2>Keep your favorites</h2>
+<p>Tap the heart on any design to save it in this browser. Prices are estimates in USD.</p>
+<button class="btn dark" data-open="wish">View wishlist</button>
+  </div>
+  <div class="cols">
+    <div><h4>Shop</h4><a href="#shop" data-cat="engagement">Engagement rings</a><a href="#design">Design your ring</a><a href="#shop" data-cat="band">Wedding bands</a><a href="#shop" data-cat="earrings">Earrings</a><a href="#shop" data-cat="necklace">Necklaces</a><a href="#shop" data-cat="bracelet">Bracelets</a></div>
+<div><h4>Help</h4><a href="#" data-info="sizing">Ring sizer</a><a href="#" data-info="guide">Virtual try-on guide</a></div>
+<div><h4>Collection</h4><a href="#" data-open="cart">My selections</a><a href="#" data-open="story">Our story</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Aurevia Fine Jewelry</span><span><a href="#" data-info="privacy">Privacy</a><a href="#" data-info="terms">Terms</a></span></div>
+</footer>
+
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cart" aria-label="Your bag"><div class="dr-head"><h3>Your bag</h3><button class="x" data-close>×</button></div><div class="dr-body" id="cartBody"></div><div class="dr-foot" id="cartFoot"></div></aside>
+<aside class="drawer" id="wish" aria-label="Wishlist"><div class="dr-head"><h3>Wishlist</h3><button class="x" data-close>×</button></div><div class="dr-body" id="wishBody"></div></aside>
+<aside class="drawer left" id="menu" aria-label="Menu"><div class="dr-head"><h3>Menu</h3><button class="x" data-close>×</button></div><div class="dr-body m-links">
+  <a href="#shop" data-cat="engagement">Engagement rings</a><a href="#shop" data-cat="band">Wedding bands</a><a href="#shop" data-cat="earrings">Earrings</a><a href="#shop" data-cat="necklace">Necklaces</a><a href="#shop" data-cat="bracelet">Bracelets</a><a href="#design">Design your ring</a><a href="#story">About</a><a href="#" data-open="builder">Design your ring</a></div></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box" id="modalBox"></div></div>
+<div class="search" id="search"><div class="search-box"><input id="q" placeholder="Search rings, earrings, shapes…" autocomplete="off"><button class="x" data-close>×</button></div><div class="search-res" id="searchRes"></div></div>
+<div class="toast" id="toast"></div>
+<div class="pp-page" id="pdpPage" role="dialog" aria-label="Product"></div>
+
+<script src="app.js"></script>
+<script src="pdp.js"></script>
+<script type="module" src="viewer3d.js"></script>
+</body>
+</html>

@@ -308,7 +308,8 @@ h3{font-size:18px;font-weight:500;letter-spacing:-.01em}
 .sizer{padding:clamp(22px,4vw,40px)}.sizer h2{font-size:clamp(28px,3vw,38px)}
 .b3d{height:320px}
 .card .pic img,.zoom img,.pp-thumbs img,.mini-card img,.line-item img,.search-res img,.cats img,.b-grid img{object-fit:contain}
-.card .pic,.zoom,.pp-thumbs img,.cats a:not(.cat-design){background:#e3e3e6}
+.card .pic,.zoom,.pp-thumbs img{background:#e3e3e6}
+.cats img{object-fit:cover}
 .zoom,.card .pic{isolation:isolate}
 .zoom:before,.card .pic:before{content:"";position:absolute;inset:-12%;background:var(--img) center/cover;filter:blur(36px);z-index:-1}
 .zoom img,.card .pic img{mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);position:relative}

@@ -144,13 +144,6 @@ const _openModal=openModal;openModal=function(h){const keep=$("#pdpPage").classL
 closeAll=(function(orig){return function(){const keep=$("#pdpPage").classList.contains("on")&&$("#modal").classList.contains("on");orig();if(keep){$("#pdpPage").classList.add("on");document.body.style.overflow="hidden";}};})(closeAll);
 
 
-/* ---------- shop sorting ---------- */
-(function(){const head=$("#shop .sec-head");const s=document.createElement("select");s.className="sel sort";s.id="sort";s.setAttribute("aria-label","Sort");
- s.innerHTML=`<option value="">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="new">Newest</option>`;head.appendChild(s);
- const orig=renderGrid;renderGrid=function(){orig();const v=s.value;if(!v)return;const g=$("#grid"),cards=[...g.children].filter(c=>c.dataset.product);
-  const pr=c=>P.find(p=>p.id===c.dataset.product).price;cards.sort((a,b)=>v==="lo"?pr(a)-pr(b):v==="hi"?pr(b)-pr(a):P.findIndex(p=>p.id===b.dataset.product)-P.findIndex(p=>p.id===a.dataset.product)).forEach(c=>g.appendChild(c));};
- s.onchange=renderGrid;})();
-
 /* ---------- builder: live 3D preview ---------- */
 var bView=null;const SETSTYLE=["solitaire","halo","three","pave"];
 const _drawB=drawB;drawB=function(){_drawB();const box=$("#bld");if(!box)return;let pv=$("#b3d");

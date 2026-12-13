@@ -7,7 +7,7 @@
 <meta name="description" content="Explore Aurevia fine jewelry in 360°, try rings on your hand and save your favorite designs."><link rel="icon" href="icon.svg"><meta property="og:title" content="Aurevia Fine Jewelry"><meta property="og:description" content="Explore the collection in 3D and try on a ring."><meta property="og:image" content="https://sanketmatroja07.github.io/aurevia-fine-jewelry/images/hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261212-2">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -81,7 +81,7 @@
       <button data-f="all" class="on">All</button><button data-f="engagement">Engagement</button><button data-f="band">Bands</button><button data-f="earrings">Earrings</button><button data-f="necklace">Necklaces</button><button data-f="bracelet">Bracelets</button>
     </div>
   </div>
-  <div class="shop-toolbar"><p id="resultCount" aria-live="polite"></p><label>Sort by <select id="shopSort" class="sel"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name</option></select></label></div>
+  <div class="shop-toolbar"><p id="resultCount" aria-live="polite"></p><label>Sort by <select id="shopSort" class="sel"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="new">Newest</option><option value="name">Name</option></select></label></div>
   <div class="grid" id="grid"></div>
 </section>
 
@@ -144,8 +144,8 @@
 <div class="toast" id="toast"></div>
 <div class="pp-page" id="pdpPage" role="dialog" aria-label="Product"></div>
 
-<script src="app.js"></script>
-<script src="pdp.js"></script>
+<script src="app.js?v=20261212-2"></script>
+<script src="pdp.js?v=20261212-2"></script>
 <script type="module" src="viewer3d.js"></script>
 </body>
 </html>

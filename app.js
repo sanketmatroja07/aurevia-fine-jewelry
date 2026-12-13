@@ -29,7 +29,7 @@ let styleFilter=null;
 /* ---------- grid ---------- */
 function card(p){
  return `<article class="card reveal" data-product="${p.id}">
-  <div class="pic" style="--img:url('${IMG(p.id)}')"><img src="${IMG(p.id)}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:""}
+  <div class="pic" style="--img:url('${IMG(p.id)}')"><img class="${p.id==="p1"?"":"tone-correct"}" src="${IMG(p.id)}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:""}
    <button class="heart ${wish.includes(p.id)?"on":""}" data-wish="${p.id}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
    <button class="quick" data-add="${p.id}">View details</button></div>
   <h3><a href="#p/${p.id}">${p.name}</a></h3><p class="metal">White Gold · ${p.ct}</p>
@@ -45,6 +45,7 @@ function renderGrid(){
  if(sortMode==="low")list=[...list].sort((a,b)=>a.price-b.price);
  if(sortMode==="high")list=[...list].sort((a,b)=>b.price-a.price);
  if(sortMode==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
+ if(sortMode==="new")list=[...list].sort((a,b)=>P.indexOf(b)-P.indexOf(a));
  $("#shopTitle").textContent=title;$("#shopKicker").textContent=kick;
  $$("#filters button").forEach(b=>b.classList.toggle("on",!view.shape&&(b.dataset.f===view.cat||(view.cat==="loved"&&b.dataset.f==="all"))));
  $$("#shapeRow button").forEach(b=>b.classList.toggle("on",b.dataset.shape===view.shape));

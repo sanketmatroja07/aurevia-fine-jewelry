@@ -1,5 +1,5 @@
 /* Aurevia storefront: products, bag, wishlist, quick view, ring builder, forms. No dependencies. */
-const IMG = n => `images/${n}.webp`;
+const IMG = n => `images/${n}.webp?v=20261212-bg2`;
 const P = [
  {id:"p1",cat:"engagement",shape:"emerald",name:"Emerald Cut Engagement Ring with Tapered Baguettes",price:1290,was:2150,tag:"Featured",ct:"2.0 ct",m3d:{type:"ring",shape:"emerald",ct:2,style:"three",side:"emerald"}},
  {id:"p2",cat:"engagement",shape:"cushion",name:"Cushion Cut Solitaire with Twisted Rope Band",price:1020,was:1700,ct:"1.5 ct",m3d:{type:"ring",shape:"cushion",ct:1.5,rope:1}},
@@ -29,7 +29,7 @@ let styleFilter=null;
 /* ---------- grid ---------- */
 function card(p){
  return `<article class="card reveal" data-product="${p.id}">
-  <div class="pic" style="--img:url('${IMG(p.id)}')"><img class="${p.id==="p1"?"":"tone-correct"}" src="${IMG(p.id)}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:""}
+  <div class="pic" style="--img:url('${IMG(p.id)}')"><img src="${IMG(p.id)}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:""}
    <button class="heart ${wish.includes(p.id)?"on":""}" data-wish="${p.id}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
    <button class="quick" data-add="${p.id}">View details</button></div>
   <h3><a href="#p/${p.id}">${p.name}</a></h3><p class="metal">White Gold · ${p.ct}</p>

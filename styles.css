@@ -316,16 +316,11 @@ h3{font-size:18px;font-weight:500;letter-spacing:-.01em}
 .b3d{height:320px}
 .card .pic img,.zoom img,.pp-thumbs img,.mini-card img,.line-item img,.search-res img,.cats img,.b-grid img{object-fit:contain}
 .card .pic,.zoom,.pp-thumbs img,.line-item img,.search-res img{background:#f2f1f4}
-.tone-correct,.zoom img:not([src*="p1"]),.pp-thumbs img:not([src*="p1"]),.line-item img:not([src*="p1"]),.search-res img:not([src*="p1"]){filter:brightness(1.12)}
-.card:not([data-product="p1"]) .pic img{filter:brightness(1.12)}
 .cats img{object-fit:cover}
 .zoom,.card .pic{isolation:isolate}
 .zoom:before,.card .pic:before{content:"";position:absolute;inset:-12%;background:var(--img) center/cover;filter:blur(36px);z-index:-1}
-.card:not([data-product="p1"]) .pic:before{filter:blur(36px) brightness(1.12)}
 .zoom img,.card .pic img{mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);position:relative}
 .zoom .lens{background-color:#f2f1f4;background-size:160%}
-.zoom:has(img:not([src*="p1"])):before{filter:blur(36px) brightness(1.12)}
-.zoom:has(img:not([src*="p1"])) .lens{filter:brightness(1.12)}
 .pp-thumbs{flex-wrap:nowrap;overflow:auto;padding:2px 1px 7px}
 .pp-thumbs button{flex:none}
 .v3d{background:radial-gradient(ellipse at 50% 44%,#fff,#f2f1f4)}

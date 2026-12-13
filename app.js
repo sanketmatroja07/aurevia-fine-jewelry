@@ -22,7 +22,9 @@ const money=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:0,maximumFrac
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let cart=store.get("av_cart",[]), wish=store.get("av_wish",[]);
-let view={cat:"all",shape:null};
+let view={cat:"loved",shape:null};
+let sortMode="featured";
+let styleFilter=null;
 
 /* ---------- grid ---------- */
 function card(p){
@@ -39,11 +41,16 @@ function renderGrid(){
  if(view.shape){list=P.filter(p=>p.cat==="engagement"&&p.shape===view.shape);title=`${cap(view.shape)} engagement rings`;kick="Shop by shape";}
  else if(view.cat==="loved"){list=P.slice(0,8);title="Our most loved pieces";kick="Most loved";}
  else {list=view.cat==="all"?P:P.filter(p=>p.cat===view.cat);title=CATN[view.cat];kick=view.cat==="all"?"Collection":"Shop";}
+ if(styleFilter){const key=styleFilter.toLowerCase();list=list.filter(p=>{const n=p.name.toLowerCase(),m=p.m3d||{};if(key==="solitaire")return n.includes("solitaire")||(p.cat==="engagement"&&!m.style&&!m.rope);if(key==="hidden halo"||key==="halo")return m.style==="halo";if(key==="three stone")return m.style==="three";if(key==="pavé"||key==="pave")return n.includes("pavé")||n.includes("pave")||m.style==="pave";if(key.includes("twisted"))return !!m.rope||n.includes("twisted");if(key==="vintage")return n.includes("filigree")||n.includes("milgrain");if(key==="eternity")return n.includes("eternity");if(key==="drops")return n.includes("drop");if(key==="studs")return n.includes("stud");if(key.includes("pendant"))return n.includes("pendant");if(key.includes("tennis"))return n.includes("tennis");return n.includes(key);});title=styleFilter+" designs";kick="Shop by style";}
+ if(sortMode==="low")list=[...list].sort((a,b)=>a.price-b.price);
+ if(sortMode==="high")list=[...list].sort((a,b)=>b.price-a.price);
+ if(sortMode==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
  $("#shopTitle").textContent=title;$("#shopKicker").textContent=kick;
  $$("#filters button").forEach(b=>b.classList.toggle("on",!view.shape&&(b.dataset.f===view.cat||(view.cat==="loved"&&b.dataset.f==="all"))));
  $$("#shapeRow button").forEach(b=>b.classList.toggle("on",b.dataset.shape===view.shape));
+ $("#resultCount").textContent=`${list.length} ${list.length===1?"piece":"pieces"}`;
  $("#grid").innerHTML=list.length?list.map(card).join(""):
-  `<div class="empty">Explore the ${view.shape} cut in the ring designer.<br><br><button class="btn dark" data-open="builder" data-shape="${view.shape}">Design ${/^[aeiou]/.test(view.shape)?"an":"a"} ${view.shape} ring</button></div>`;
+  styleFilter?`<div class="empty">There are no ${styleFilter.toLowerCase()} pieces in this preview yet.<br><br><button class="btn dark" data-open="builder">Design your ring</button> <button class="btn line" data-cat="engagement">Explore all engagement rings</button></div>`:`<div class="empty">Explore the ${view.shape} cut in the ring designer.<br><br><button class="btn dark" data-open="builder" data-shape="${view.shape}">Design ${/^[aeiou]/.test(view.shape)?"an":"a"} ${view.shape} ring</button></div>`;
  observe();
 }
 $("#shapeRow").innerHTML=SHAPES.map(s=>`<button data-shape="${s}"><img src="${IMG("sh_"+s)}" alt="" loading="lazy">${cap(s)}</button>`).join("");
@@ -84,7 +91,7 @@ let b={step:0,set:0,shape:"round",ct:1,metal:"w"};
 function builder(shape){if(shape)b.shape=shape;b.step=shape?1:0;openModal(`<div class="builder" id="bld"></div>`);drawB();}
 function bPrice(){return 540+SET[b.set][2]+CT[b.ct][2]+(b.metal==="w"?0:0);}
 function drawB(){
- const names=["Setting","Diamond shape","Carat & metal","Review"];
+ const names=["Setting","Diamond","Complete"],phase=b.step===0?0:b.step<3?1:2;
  let body="";
  if(b.step===0)body=`<div class="b-grid">${SET.map((s,i)=>`<button data-bs="${i}" class="${b.set===i?"on":""}"><img src="${IMG(s[3])}" alt=""><b>${s[0]}</b><small>${s[1]}</small></button>`).join("")}</div>`;
  if(b.step===1)body=`<div class="b-grid" style="grid-template-columns:repeat(5,1fr)">${SHAPES.map(s=>`<button data-bsh="${s}" class="${b.shape===s?"on":""}"><img src="${IMG("sh_"+s)}" alt=""><b>${cap(s)}</b></button>`).join("")}</div>`;
@@ -92,7 +99,7 @@ function drawB(){
   <p style="margin:22px 0 10px;color:var(--ink2)">Metal (14K solid gold)</p><div class="chips">${Object.entries(METALS).map(([k,v])=>`<button data-bm="${k}" class="${b.metal===k?"on":""}"><i class="dot ${k}"></i>${v}</button>`).join("")}</div>`;
  if(b.step===3)body=`<div class="pdp" style="grid-template-columns:200px 1fr;gap:24px;align-items:center"><img src="${IMG("sh_"+b.shape)}" style="min-height:0;border-radius:12px;aspect-ratio:1"><div><h3 style="font-size:22px">${SET[b.set][0]} ${cap(b.shape)} Engagement Ring</h3><p style="color:var(--ink2);margin-top:8px">${CT[b.ct][1]} ${b.shape} lab-grown diamond<br>${METALS[b.metal]}, 14K</p></div></div>`;
  $("#bld").innerHTML=`<p class="kicker">Design your ring</p><h2>${["Choose a setting","Choose a diamond shape","Choose carat and metal","Your ring"][b.step]}</h2>
-  <div class="b-steps">${names.map((n,i)=>`<span class="${i===b.step?"on":""}">${i+1}. ${n}</span>`).join("")}</div>${body}
+  <div class="b-steps">${names.map((n,i)=>`<span class="${i===phase?"on":i<phase?"done":""}">${String(i+1).padStart(2,"0")} · ${n}</span>`).join("")}</div>${body}
   <div class="b-nav"><div class="b-sum">Estimated price <b>${money(bPrice())}</b></div><div class="btns" style="margin:0">${b.step?`<button class="btn line" data-bstep="-1">Back</button>`:""}${b.step<3?`<button class="btn dark" data-bstep="1">Continue</button>`:`<button class="btn dark" id="bAdd">Add to bag</button>`}</div></div>`;
 }
 
@@ -100,7 +107,9 @@ const INFO={
 story:["Made to mean more","Aurevia explores the way a diamond cut, a slender band and a change of metal can make a piece feel personal. Our collection pairs clean silhouettes with details drawn from vintage settings."],
 privacy:["Privacy","Your bag, wishlist, recent pieces and sizing calibration stay in browser storage. Clear site data to remove them. Camera and hand photos are processed on your device. GitHub Pages hosts the site. Google Fonts, Google and jsDelivr receive network requests for fonts, graphics and hand tracking."],
 terms:["Collection preview","Prices are estimates in US dollars. Images are illustrations and 3D models approximate each design. Try-on cannot determine physical fit. No orders or payments are accepted."],
-guide:["Virtual try-on","Open a ring and select Try it on your hand. Use a sample, a photo or your camera. Show the back of your hand with fingers slightly apart in even light. Adjust the preview as needed. Use the ring sizer separately to estimate size."]
+guide:["Virtual try-on","Open a ring and select Try it on your hand. Use a sample, a photo or your camera. Show the back of your hand with fingers slightly apart in even light. Adjust the preview as needed. Use the ring sizer separately to estimate size."],
+shipping:["Shipping information","Shipping details are not yet connected to a fulfillment service. This Aurevia collection preview does not accept or ship orders."],
+returns:["Returns and exchanges","Aurevia's return policy is being prepared. This collection preview does not accept purchases or returns."]
 };
 function escapeText(value){const el=document.createElement("span");el.textContent=String(value);return el.innerHTML;}
 function downloadSelections(){
@@ -116,9 +125,11 @@ document.addEventListener("click",e=>{
  if(d.q){const i=cart[+d.q];i.q+=+d.d;if(i.q<1)cart.splice(+d.q,1);save();counts();renderCart();return;}
  if(d.rm){cart.splice(+d.rm,1);save();counts();renderCart();return;}
  if(d.close!==undefined&&!d.cat){closeAll();return;}
- if(d.cat){view={cat:d.cat,shape:null};closeAll();renderGrid();return;}
- if(d.f){view={cat:d.f,shape:null};renderGrid();return;}
- if(d.shape&&!d.open){view={cat:"engagement",shape:d.shape};renderGrid();$("#shop").scrollIntoView();return;}
+ if(d.cat){styleFilter=null;view={cat:d.cat,shape:null};closeAll();renderGrid();return;}
+ if(d.f){styleFilter=null;view={cat:d.f,shape:null};renderGrid();return;}
+ if(d.style){styleFilter=d.style;const s=d.style.toLowerCase();view={cat:s==="eternity"||s==="twisted"||s==="stackable"?"band":s==="studs"||s==="drops"?"earrings":s.includes("pendant")||s.includes("necklace")?"necklace":s.includes("bracelet")?"bracelet":"engagement",shape:null};closeAll();renderGrid();$("#shop").scrollIntoView();return;}
+ if(d.metal){styleFilter=null;view={cat:"all",shape:null};closeAll();toast(`${d.metal} can be selected on each product page.`);renderGrid();$("#shop").scrollIntoView();return;}
+ if(d.shape&&!d.open){styleFilter=null;view={cat:"engagement",shape:d.shape};closeAll();renderGrid();$("#shop").scrollIntoView();return;}
  if(d.info==="sizing"){e.preventDefault();ringSizer();return;}
  if(d.info){e.preventDefault();const [h,p]=INFO[d.info];openModal(`<div class="txt"><h2>${h}</h2><p>${p}</p></div>`);return;}
  if(d.bs){b.set=+d.bs;drawB();return;} if(d.bsh){b.shape=d.bsh;drawB();return;} if(d.bc){b.ct=+d.bc;drawB();return;} if(d.bm){b.metal=d.bm;drawB();return;}
@@ -147,3 +158,6 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 function observe(){$$(".reveal:not(.in)").forEach(el=>io.observe(el));}
 $$(".cats a,.steps article,.trust>div,.shape-row button,.visit-card").forEach(el=>el.classList.add("reveal"));
 renderGrid();counts();renderCart();renderWish();
+
+$("#shopSort").addEventListener("change",e=>{sortMode=e.target.value;renderGrid();});
+$("#newsletter").addEventListener("submit",e=>{e.preventDefault();openModal(`<div class="txt"><h2>Thanks for your interest.</h2><p>Aurevia's newsletter signup is a preview right now and is not connected to an email service yet.</p></div>`);e.target.reset();});
